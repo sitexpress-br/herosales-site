@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import teamPhoto from "@/assets/team-photo.webp";
-import teamGiovanna from "@/assets/team-giovanna.webp";
+import teamJosemaira from "@/assets/team-josemaira.webp";
 import teamGabi from "@/assets/team-gabi.webp";
 import teamJoyce from "@/assets/team-joyce.webp";
 import teamGiba from "@/assets/team-giba.webp";
@@ -88,7 +88,7 @@ export const Team = ({
   const isMobile = useIsMobile();
   const members: { name: string; role: string; photo: string; width: string; mobileWidth: string; extraClass?: string }[] = [
     { name: "Darlei", role: "Product Manager", photo: teamPhoto, width: "w-[210px]", mobileWidth: "w-[120px]" },
-    { name: "Giovanna", role: "Comercial", photo: teamGiovanna, width: "w-[180px]", mobileWidth: "w-[110px]" },
+    { name: "Josemaira", role: "Comercial", photo: teamJosemaira, width: "w-[180px]", mobileWidth: "w-[110px]" },
     { name: "Gabi", role: "Social Media", photo: teamGabi, width: "w-[185px]", mobileWidth: "w-[110px]" },
     { name: "Joyce", role: "Sucesso do Cliente", photo: teamJoyce, width: "w-[160px]", mobileWidth: "w-[100px]" },
     { name: "Giba", role: "Gestão de Negócios", photo: teamGiba, width: "w-[205px]", mobileWidth: "w-[120px]" },
