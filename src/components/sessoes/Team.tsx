@@ -86,9 +86,9 @@ export const Team = ({
   const [glowX, setGlowX] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const isMobile = useIsMobile();
-  const members: { name: string; role: string; photo: string; width: string; mobileWidth: string; extraClass?: string }[] = [
+  const members: { name: string; role: string; photo: string; width: string; mobileWidth: string; extraClass?: string; offsetY?: number }[] = [
     { name: "Darlei", role: "Product Manager", photo: teamPhoto, width: "w-[210px]", mobileWidth: "w-[120px]" },
-    { name: "Josemaira", role: "Comercial", photo: teamJosemaira, width: "w-[180px]", mobileWidth: "w-[110px]" },
+    { name: "Josemaira", role: "Comercial", photo: teamJosemaira, width: "w-[180px]", mobileWidth: "w-[110px]", offsetY: 15 },
     { name: "Gabi", role: "Social Media", photo: teamGabi, width: "w-[185px]", mobileWidth: "w-[110px]" },
     { name: "Joyce", role: "Sucesso do Cliente", photo: teamJoyce, width: "w-[160px]", mobileWidth: "w-[100px]" },
     { name: "Giba", role: "Gestão de Negócios", photo: teamGiba, width: "w-[205px]", mobileWidth: "w-[120px]" },
@@ -133,12 +133,13 @@ export const Team = ({
           <p className="text-center text-muted-foreground text-[10px] pb-1">← arraste para ver mais →</p>
           <div
             className="flex items-end overflow-x-auto snap-x snap-mandatory scrollbar-hide px-8 gap-2"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', clipPath: 'inset(-100% -100% 0 -100%)' }}
           >
             {members.map((member) => (
               <div
                 key={member.name}
                 className="snap-center shrink-0 flex flex-col items-center relative"
+                style={member.offsetY ? { transform: `translateY(${member.offsetY}px)` } : undefined}
               >
                 <div className={`relative ${member.mobileWidth}`}>
                   <img
@@ -170,7 +171,10 @@ export const Team = ({
             <div
               key={member.name}
               className={`relative flex flex-col items-center ${member.extraClass ? member.extraClass : index > 0 ? '-ml-10' : ''}`}
-              style={{ zIndex: activeIndex === index ? 10 : 0 }}
+              style={{
+                zIndex: activeIndex === index ? 10 : 0,
+                ...(member.offsetY ? { transform: `translateY(${member.offsetY}px)` } : {}),
+              }}
               onMouseEnter={(e) => { setActiveIndex(index); handleMemberHover(e); }}
             >
               <div className={`relative ${member.width}`} style={{ clipPath: 'inset(-100% -100% 0 -100%)' }}>
