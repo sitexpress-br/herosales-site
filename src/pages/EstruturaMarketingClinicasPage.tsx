@@ -965,7 +965,7 @@ const EstruturaMarketingClinicasPage = () => {
                     variant="cta"
                     size="xl"
                     onClick={openForm}
-                    className="w-full btn-shine animate-pulse-gold bg-[#6e5bbb] hover:bg-[#5d4ca3] border-[#6e5bbb] text-white whitespace-normal"
+                    className="w-full btn-shine animate-pulse-gold bg-[#6e5bbb] hover:bg-[#5d4ca3] border-[#6e5bbb] text-white whitespace-normal h-auto min-h-14 py-4 px-6 sm:px-10 text-base sm:text-lg leading-tight"
                   >
                     Quero meu diagnóstico gratuito
                     <ArrowRight size={20} weight="bold" />
