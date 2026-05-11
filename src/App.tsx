@@ -25,7 +25,6 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsOfUsePage from "./pages/TermsOfUsePage";
 import PromoRedirectPage from "./pages/PromoRedirectPage";
 import NotFound from "./pages/NotFound";
-import ConditionalWhatsAppWidget from "./components/ConditionalWhatsAppWidget";
 import { ScrollToTop } from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -63,7 +62,6 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <ConditionalWhatsAppWidget />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
