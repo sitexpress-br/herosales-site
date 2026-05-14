@@ -172,7 +172,7 @@ export const Hero = () => {
             initial="hidden"
             animate="visible"
             variants={slideInRight}
-            className="lg:col-span-7 hidden md:block"
+            className="lg:col-span-7"
           >
             <div className="relative lg:scale-[1.32] xl:scale-[1.38] lg:-mr-8 xl:-mr-14 lg:translate-x-2 xl:translate-x-4">
               {/* Brilho UM atrás da ilustração — grande, suave, pulsante */}
